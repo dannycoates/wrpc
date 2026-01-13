@@ -1,0 +1,39 @@
+{
+  "name": "@wrpc/nats",
+  "version": "0.1.0",
+  "description": "wRPC NATS transport for JavaScript - implement WIT interfaces over NATS",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "*.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "nats": "^2.28.0"
+  },
+  "peerDependencies": {
+    "@wrpc/core": "^0.1.0"
+  },
+  "keywords": [
+    "wrpc",
+    "rpc",
+    "nats",
+    "wit",
+    "component-model",
+    "wasm"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wrpc/wrpc.git",
+    "directory": "js/wrpc-nats"
+  }
+}

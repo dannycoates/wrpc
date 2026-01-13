@@ -1,0 +1,11 @@
+{
+  "name": "fortune-teller-client",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "main.js",
+  "dependencies": {
+    "nats": "^2.28.0",
+    "@wrpc/core": "file:../../../js/wrpc",
+    "@wrpc/nats": "file:../../../js/wrpc-nats"
+  }
+}

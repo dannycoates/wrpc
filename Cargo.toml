@@ -34,7 +34,9 @@ bin-bindgen = [
     "dep:clap",
     "dep:wit-bindgen-core",
     "dep:wit-bindgen-wrpc-go",
+    "dep:wit-bindgen-wrpc-js",
     "wit-bindgen-wrpc-go/clap",
+    "wit-bindgen-wrpc-js/clap",
     "wit-bindgen-wrpc-rust/clap",
 ]
 bin-wasmtime = ["dep:tokio", "dep:wrpc-wasmtime-cli", "tokio/rt-multi-thread"]
@@ -76,6 +78,7 @@ tracing = { workspace = true, features = ["attributes"] }
 wit-bindgen-core = { workspace = true, optional = true }
 wit-bindgen-wrpc = { workspace = true }
 wit-bindgen-wrpc-go = { workspace = true, optional = true }
+wit-bindgen-wrpc-js = { workspace = true, optional = true }
 wit-bindgen-wrpc-rust = { workspace = true, optional = true }
 wrpc-cli = { workspace = true, optional = true }
 wrpc-runtime-wasmtime = { workspace = true, optional = true }
@@ -170,6 +173,7 @@ wit-bindgen = { version = "0.45", default-features = false }
 wit-bindgen-core = { version = "0.36", default-features = false }
 wit-bindgen-wrpc = { version = "0.11", default-features = false, path = "./crates/wit-bindgen" }
 wit-bindgen-wrpc-go = { version = "0.12", default-features = false, path = "./crates/wit-bindgen-go" }
+wit-bindgen-wrpc-js = { version = "0.1", default-features = false, path = "./crates/wit-bindgen-javascript" }
 wit-bindgen-wrpc-rust = { version = "0.11", default-features = false, path = "./crates/wit-bindgen-rust" }
 wit-bindgen-wrpc-rust-macro = { version = "0.11", default-features = false, path = "./crates/wit-bindgen-rust-macro" }
 wit-component = { version = "0.239", default-features = false }

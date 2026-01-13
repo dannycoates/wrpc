@@ -5241,6 +5241,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "wit-bindgen-wrpc-js"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "heck",
+ "test-helpers",
+ "wit-bindgen-core 0.36.0",
+ "wrpc-introspect",
+]
+
+[[package]]
 name = "wit-bindgen-wrpc-rust"
 version = "0.11.0"
 dependencies = [
@@ -5411,6 +5423,7 @@ dependencies = [
  "wit-bindgen-core 0.36.0",
  "wit-bindgen-wrpc",
  "wit-bindgen-wrpc-go",
+ "wit-bindgen-wrpc-js",
  "wit-bindgen-wrpc-rust",
  "wrpc-cli",
  "wrpc-runtime-wasmtime",

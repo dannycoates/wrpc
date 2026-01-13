@@ -1,0 +1,84 @@
+package wrpc-examples:fortune-teller;
+
+interface oracle {
+    /// The zodiac signs
+    enum zodiac-sign {
+        aries,
+        taurus,
+        gemini,
+        cancer,
+        leo,
+        virgo,
+        libra,
+        scorpio,
+        sagittarius,
+        capricorn,
+        aquarius,
+        pisces,
+    }
+
+    /// Fortune severity/mood
+    enum fortune-mood {
+        very-positive,
+        positive,
+        neutral,
+        negative,
+        very-negative,
+    }
+
+    /// A fortune prediction
+    record fortune {
+        message: string,
+        mood: fortune-mood,
+        lucky-numbers: list<u32>,
+        advice: option<string>,
+    }
+
+    /// Daily horoscope
+    record horoscope {
+        sign: zodiac-sign,
+        date: string,
+        prediction: string,
+        compatibility: zodiac-sign,
+        lucky-color: string,
+        rating: u8,
+    }
+
+    /// Request for asking a question
+    record question {
+        text: string,
+        asker-name: option<string>,
+        asker-sign: option<zodiac-sign>,
+    }
+
+    /// Possible errors from the oracle
+    enum oracle-error {
+        question-too-short,
+        question-too-long,
+        oracle-confused,
+        stars-misaligned,
+    }
+
+    /// Ask the oracle a yes/no question
+    ask: func(q: question) -> result<fortune, oracle-error>;
+
+    /// Get today's horoscope for a zodiac sign
+    get-horoscope: func(sign: zodiac-sign) -> horoscope;
+
+    /// Get lucky numbers
+    get-lucky-numbers: func(count: u32) -> list<u32>;
+
+    /// Get compatibility between two signs (returns percentage 0-100)
+    check-compatibility: func(sign1: zodiac-sign, sign2: zodiac-sign) -> tuple<u8, string>;
+
+    /// Batch fortune telling - ask multiple questions at once
+    ask-many: func(questions: list<question>) -> list<result<fortune, oracle-error>>;
+}
+
+world fortune-client {
+    import oracle;
+}
+
+world fortune-server {
+    export oracle;
+}

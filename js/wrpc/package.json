@@ -1,0 +1,42 @@
+{
+  "name": "@wrpc/core",
+  "version": "0.1.0",
+  "description": "wRPC JavaScript runtime - core primitives for encoding/decoding wRPC protocol",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./encoding": "./encoding.js",
+    "./primitive": "./primitive.js",
+    "./buffer": "./buffer.js",
+    "./list": "./list.js",
+    "./option": "./option.js",
+    "./result": "./result.js",
+    "./tuple": "./tuple.js",
+    "./stream": "./stream.js",
+    "./future": "./future.js",
+    "./types": "./types.js"
+  },
+  "files": [
+    "*.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "wrpc",
+    "rpc",
+    "wit",
+    "component-model",
+    "wasm"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wrpc/wrpc.git",
+    "directory": "js/wrpc"
+  }
+}
